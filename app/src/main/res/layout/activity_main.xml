@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#0D0D0D">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="🎵 HUY MUSIC DJ 🎵"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="#FF3D00"
+        android:gravity="center"
+        android:padding="16dp"
+        android:background="#1A1A1A" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="#1A1A1A">
+
+        <Button android:id="@+id/tab1Button"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="Tải nhạc"
+            android:textSize="12sp" android:textColor="#FFFFFF"
+            android:background="#FF3D00" />
+        <Button android:id="@+id/tab2Button"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="DJ Pad"
+            android:textSize="12sp" android:textColor="#FFFFFF"
+            android:background="#333333" />
+        <Button android:id="@+id/tab3Button"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="Lịch sử"
+            android:textSize="12sp" android:textColor="#FFFFFF"
+            android:background="#333333" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- ==================== TAB 1 ==================== -->
+        <ScrollView android:id="@+id/contentTab1"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+            <LinearLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+
+                <TextView android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="📊 THỐNG KÊ"
+                    android:textColor="#FF3D00" android:textStyle="bold"
+                    android:textSize="18sp" android:paddingBottom="8dp"/>
+
+                <TextView android:id="@+id/statsText"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Đã tải lên: 0 bài"
+                    android:textColor="#FFFFFF" android:textSize="16sp"
+                    android:padding="16dp" android:background="#1A1A1A"/>
+
+                <TextView android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="\n📁 TẢI NHẠC LÊN"
+                    android:textColor="#FF3D00" android:textStyle="bold"
+                    android:textSize="18sp" android:paddingBottom="8dp"/>
+
+                <Button android:id="@+id/uploadButton"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="➕ CHỌN NHẠC TỪ BỘ NHỚ"
+                    android:textColor="#FFFFFF" android:background="#FF3D00"
+                    android:padding="16dp"/>
+
+                <TextView android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Chọn nhạc từ bộ nhớ (kể cả nhạc tải từ TikTok, YouTube). Sau khi chọn, nhạc sẽ được phát ngay và bạn có thể đánh DJ ở tab DJ Pad."
+                    android:textColor="#AAAAAA" android:textSize="13sp"
+                    android:paddingTop="16dp"/>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- ==================== TAB 2 ==================== -->
+        <ScrollView android:id="@+id/contentTab2"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:visibility="gone">
+            <LinearLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+
+                <TextView android:id="@+id/currentTrackLabel"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Đang phát: (chưa có)"
+                    android:textColor="#FFFFFF" android:textSize="14sp"
+                    android:padding="12dp" android:background="#1A1A1A"/>
+
+                <Button android:id="@+id/playPauseButton"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="PHÁT" android:textColor="#FFFFFF"
+                    android:background="#FF3D00" android:layout_marginTop="12dp"/>
+
+                <TextView android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="\n🎛️ BÀN PHÍM DJ (đánh real-time)"
+                    android:textColor="#FF3D00" android:textStyle="bold"
+                    android:textSize="18sp" android:paddingBottom="8dp"/>
+
+                <GridLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:columnCount="2" android:rowCount="4">
+
+                    <Button android:id="@+id/padKick"
+                        android:layout_width="0dp" android:layout_height="90dp"
+                        android:layout_columnWeight="1" android:text="KICK"
+                        android:textSize="14sp" android:textStyle="bold"
+                        android:textColor="#FFFFFF" android:background="#D500F9"
+                        android:layout_margin="4dp"/>
+                    <Button android:id="@+id/padSnare"
+                        android:layout_width="0dp" android:layout_height="90dp"
+                        android:layout_columnWeight="1" android:text="SNARE"
+                        android:textSize="14sp" android:textStyle="bold"
+                        android:textColor="#FFFFFF" android:background="#00B0FF"
+                        android:layout_margin="4dp"/>
+                    <Button android:id="@+id/padHat"
+                        android:layout_width="0dp" android:layout_height="90dp"
+                        android:layout_columnWeight="1" android:text="HI-HAT"
+                        android:textSize="14sp" android:textStyle="bold"
+                        android:textColor="#000000" android:background="#FFEB3B"
+                        android:layout_margin="4dp"/>
+                    <Button android:id="@+id/padHorn"
+                        android:layout_width="0dp" android:layout_height="90dp"
+                        android:layout_columnWeight="1" android:text="AIR HORN"
+                        android:textSize="14sp" android:textStyle="bold"
+                        android:textColor="#FFFFFF" android:background="#FF9100"
+                        android:layout_margin="4dp"/>
+                    <Button android:id="@+id/padRiser"
+                        android:layout_width="0dp" android:layout_height="90dp"
+                        android:layout_columnWeight="1" android:text="RISER ⬆"
+                        android:textSize="14sp" android:textStyle="bold"
+                        android:textColor="#FFFFFF" android:background="#00E676"
+                        android:layout_margin="4dp"/>
+                    <Button android:id="@+id/padDrop"
+                        android:layout_width="0dp" android:layout_height="90dp"
+                        android:layout_columnWeight="1" android:text="DROP ⬇"
+                        android:textSize="14sp" android:textStyle="bold"
+                        android:textColor="#FFFFFF" android:background="#FF1744"
+                        android:layout_margin="4dp"/>
+                    <Button android:id="@+id/padEcho"
+                        android:layout_width="0dp" android:layout_height="90dp"
+                        android:layout_columnWeight="1" android:text="ECHO HIT"
+                        android:textSize="14sp" android:textStyle="bold"
+                        android:textColor="#FFFFFF" android:background="#651FFF"
+                        android:layout_margin="4dp"/>
+                    <Button android:id="@+id/padScratch"
+                        android:layout_width="0dp" android:layout_height="90dp"
+                        android:layout_columnWeight="1" android:text="SCRATCH"
+                        android:textSize="14sp" android:textStyle="bold"
+                        android:textColor="#FFFFFF" android:background="#546E7A"
+                        android:layout_margin="4dp"/>
+                </GridLayout>
+
+                <TextView android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Nhấn pad liên tục theo nhịp để tạo beat chồng lên nhạc đang phát."
+                    android:textColor="#AAAAAA" android:textSize="12sp"
+                    android:paddingTop="8dp"/>
+
+                <!-- ============ 4 NÚM VẶN DJ ============ -->
+                <TextView android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="\n🎚️ NÚM VẶN ĐIỀU KHIỂN"
+                    android:textColor="#FF3D00" android:textStyle="bold"
+                    android:textSize="16sp" android:paddingTop="12dp"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <com.huymusicdj.RotaryKnob
+                        android:id="@+id/knobBass"
+                        android:layout_width="0dp" android:layout_height="140dp"
+                        android:layout_weight="1"/>
+                    <com.huymusicdj.RotaryKnob
+                        android:id="@+id/knobTreble"
+                        android:layout_width="0dp" android:layout_height="140dp"
+                        android:layout_weight="1"/>
+                    <com.huymusicdj.RotaryKnob
+                        android:id="@+id/knobSpeed"
+                        android:layout_width="0dp" android:layout_height="140dp"
+                        android:layout_weight="1"/>
+                    <com.huymusicdj.RotaryKnob
+                        android:id="@+id/knobVolume"
+                        android:layout_width="0dp" android:layout_height="140dp"
+                        android:layout_weight="1"/>
+                </LinearLayout>
+
+                <TextView android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Xoay ngón tay vòng tròn trên núm để tăng/giảm."
+                    android:textColor="#AAAAAA" android:textSize="12sp"
+                    android:paddingTop="4dp"/>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- ==================== TAB 3 ==================== -->
+        <LinearLayout android:id="@+id/contentTab3"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:orientation="vertical" android:padding="16dp"
+            android:visibility="gone">
+
+            <TextView android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="📜 LỊCH SỬ SỬ DỤNG"
+                android:textColor="#FF3D00" android:textStyle="bold"
+                android:textSize="18sp" android:paddingBottom="8dp"/>
+
+            <Button android:id="@+id/clearHistoryButton"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="XÓA LỊCH SỬ"
+                android:textColor="#FFFFFF" android:background="#FF1744"/>
+
+            <ScrollView
+                android:layout_width="match_parent" android:layout_height="0dp"
+                android:layout_weight="1" android:layout_marginTop="12dp">
+                <LinearLayout android:id="@+id/historyContainer"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical"/>
+            </ScrollView>
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>
