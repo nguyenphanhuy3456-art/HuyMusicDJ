@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.HuyMusicDJ" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#FF3D00</item>
+        <item name="colorPrimaryDark">#B22C00</item>
+        <item name="colorAccent">#FF3D00</item>
+        <item name="android:statusBarColor">#1A1A1A</item>
+    </style>
+</resources>
